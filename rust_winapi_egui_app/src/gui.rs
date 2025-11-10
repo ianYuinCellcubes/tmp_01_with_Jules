@@ -14,19 +14,11 @@ pub fn ui(app: &mut MyApp, ctx: &egui::Context, frame: &mut eframe::Frame) {
         ui.text_edit_singleline(&mut app.text);
         ui.separator();
         if ui.button("Open new window").clicked() {
-            app.show_new_window = true;
+            app.open_new_window_requested = true;
         }
         ui.separator();
         if ui.button("Toggle fullscreen").clicked() {
             frame.set_fullscreen(!frame.info().window_info.fullscreen);
         }
     });
-
-    if app.show_new_window {
-        egui::Window::new("New Window")
-            .open(&mut app.show_new_window)
-            .show(ctx, |ui| {
-                ui.label("This is a new window.");
-            });
-    }
 }

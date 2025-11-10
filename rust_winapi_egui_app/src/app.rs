@@ -3,7 +3,7 @@ use crate::{gui, logic};
 #[derive(Default)]
 pub struct MyApp {
     pub text: String,
-    pub show_new_window: bool,
+    pub open_new_window_requested: bool,
 }
 
 impl eframe::App for MyApp {
